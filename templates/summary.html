@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Expense Summary</h1>
+
+<p>Total Spent: ₦{{ "%.2f"|format(summary.total_spent) }} </p>
+
+<p>Average Expense: ₦{{ "%.2f"|format(summary.average_expense) }}</p>
+
+<p>Highest Expense: ₦{{ "%.2f"|format(summary.highest_expense) }}</p>
+
+<p>Number of Expenses: {{ summary.expense_count }}</p>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Expense Tracker</h1>
+
+<table>
+    <tr>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Timestamp</th>
+    </tr>
+
+    {% for expense in expenses.itertuples() %}
+
+    <tr>
+        <td>{{ expense.description }}</td>
+        <td>{{ expense.category }}</td>
+        <td>₦{{ "%.2f"|format(expense.amount) }}</td>
+        <td>{{ expense.timestamp }}</td>
+    </tr>
+
+    {% endfor %}
+</table>
+
+{% endblock %}
